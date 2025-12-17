@@ -1,0 +1,251 @@
+==== DOKUMENTASI SINGKAT HTML (DASAR SAMPAI LAYOUT) ====
+
+[0] STRUKTUR DASAR DOKUMEN HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Judul Halaman</title>
+</head>
+<body>
+    <h1>Halo Dunia</h1>
+    <p>Ini paragraf.</p>
+</body>
+</html>
+
+
+[1] ELEMEN TEKS DASAR
+
+-- Heading (judul, dari yang paling besar ke kecil)
+<h1>Judul Utama</h1>
+<h2>Subjudul</h2>
+<h3>Sub-subjudul</h3>
+<h4>Judul kecil</h4>
+<h5>Judul lebih kecil</h5>
+<h6>Judul paling kecil</h6>
+
+-- Paragraf
+<p>Ini adalah sebuah paragraf.</p>
+
+-- Baris baru
+<br>
+
+-- Garis horizontal
+<hr>
+
+-- Teks tebal, miring, garis bawah
+<b>Teks tebal</b>
+<strong>Teks penting (tebal)</strong>
+<i>Teks miring</i>
+<em>Teks diberi penekanan (miring)</em>
+<u>Teks bergaris bawah</u>
+
+-- Teks kecil, coret, dsb.
+<small>Teks kecil</small>
+<del>Teks dicoret</del>
+<mark>Teks disorot</mark>
+
+
+[2] LINK & GAMBAR
+
+-- Link (anchor)
+<a href="https://example.com">Kunjungi Website</a>
+
+-- Link buka tab baru
+<a href="https://example.com" target="_blank" rel="noopener noreferrer">Buka di tab baru</a>
+
+-- Link ke bagian dalam halaman (anchor id)
+<a href="#bagian1">Ke Bagian 1</a>
+...
+<h2 id="bagian1">Bagian 1</h2>
+
+-- Gambar
+<img src="gambar.jpg" alt="Deskripsi gambar">
+
+-- Gambar dengan lebar tertentu
+<img src="gambar.jpg" alt="Deskripsi" width="300">
+
+
+[3] LIST (DAFTAR)
+
+-- Unordered list (bullet)
+<ul>
+    <li>Item pertama</li>
+    <li>Item kedua</li>
+    <li>Item ketiga</li>
+</ul>
+
+-- Ordered list (bernomor)
+<ol>
+    <li>Langkah pertama</li>
+    <li>Langkah kedua</li>
+    <li>Langkah ketiga</li>
+</ol>
+
+-- Description list
+<dl>
+    <dt>HTML</dt>
+    <dd>HyperText Markup Language</dd>
+    <dt>CSS</dt>
+    <dd>Cascading Style Sheets</dd>
+</dl>
+
+
+[4] TABEL
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nama</th>
+            <th>Umur</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Andi</td>
+            <td>20</td>
+        </tr>
+        <tr>
+            <td>Budi</td>
+            <td>22</td>
+        </tr>
+    </tbody>
+</table>
+
+-- Gabung kolom/baris
+<td colspan="2">Gabung 2 kolom</td>
+<td rowspan="3">Gabung 3 baris</td>
+
+
+[5] FORM (INPUT)
+
+<form action="/submit" method="post">
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama" name="nama" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+
+    <label for="umur">Umur:</label>
+    <input type="number" id="umur" name="umur" min="0">
+
+    <label>
+        <input type="checkbox" name="setuju"> Saya setuju
+    </label>
+
+    <label>Jenis Kelamin:</label>
+    <label><input type="radio" name="gender" value="L"> Laki-laki</label>
+    <label><input type="radio" name="gender" value="P"> Perempuan</label>
+
+    <label for="kota">Kota:</label>
+    <select id="kota" name="kota">
+        <option value="jkt">Jakarta</option>
+        <option value="bdg">Bandung</option>
+    </select>
+
+    <label for="pesan">Pesan:</label>
+    <textarea id="pesan" name="pesan" rows="4" cols="30"></textarea>
+
+    <button type="submit">Kirim</button>
+</form>
+
+
+[6] DIV, SPAN, DAN SEMANTIK
+
+-- Div: blok pembungkus umum
+<div>
+    <h2>Judul</h2>
+    <p>Isi konten di dalam div.</p>
+</div>
+
+-- Span: pembungkus inline
+<p>Teks biasa dengan <span>bagian tertentu</span> yang ingin dibedakan.</p>
+
+-- Elemen semantik umum
+<header>Bagian header halaman</header>
+<nav>Menu navigasi</nav>
+<main>Konten utama</main>
+<section>Bagian/section tertentu</section>
+<article>Konten mandiri (artikel)</article>
+<aside>Sidebar / info samping</aside>
+<footer>Bagian footer halaman</footer>
+
+
+[7] ATRIBUT UMUM
+
+-- id: penanda unik
+<p id="paragraf-1">Paragraf dengan id.</p>
+
+-- class: untuk kelompok elemen (biasanya dipakai CSS/JS)
+<p class="teks-merah">Teks dengan class.</p>
+
+-- title: tooltip saat hover
+<p title="Ini tooltip">Arahkan kursor ke teks ini.</p>
+
+-- style inline (tidak direkomendasikan untuk proyek besar)
+<p style="color: red; font-weight: bold;">Teks merah tebal.</p>
+
+
+[8] KOMENTAR
+
+<!-- Ini adalah komentar di HTML -->
+
+
+[9] LAYOUT SEDERHANA TANPA CSS (STRUKTUR)
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Contoh Layout Sederhana</title>
+</head>
+<body>
+    <header>
+        <h1>Nama Website</h1>
+        <nav>
+            <a href="#home">Home</a> |
+            <a href="#about">Tentang</a> |
+            <a href="#contact">Kontak</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Beranda</h2>
+            <p>Selamat datang di website.</p>
+        </section>
+
+        <section id="about">
+            <h2>Tentang</h2>
+            <p>Deskripsi singkat tentang website.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Kontak</h2>
+            <form>
+                <label>Nama:<input type="text" name="nama"></label>
+                <button type="submit">Kirim</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Nama Kamu</p>
+    </footer>
+</body>
+</html>
+
+
+[10] META TAG PENTING DI <head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judul Halaman</title>
+    <meta name="description" content="Deskripsi singkat halaman.">
+</head>
+
+
+==== AKHIR DOKUMENTASI SINGKAT HTML ====
+

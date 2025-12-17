@@ -1,0 +1,224 @@
+==== DOKUMENTASI SINGKAT GIT (PERINTAH INTI) ====
+
+[0] KONFIGURASI AWAL
+
+-- Set nama dan email global
+git config --global user.name "Nama Kamu"
+git config --global user.email "email@example.com"
+
+-- Cek konfigurasi
+git config --list
+
+-- Bantuan
+git help
+git help <perintah>
+
+
+[1] MEMBUAT / MENGAMBIL REPOSITORY
+
+-- Inisialisasi repo baru di folder saat ini
+git init
+
+-- Clone repo dari remote (GitHub, GitLab, dsb.)
+git clone <url-repo>
+
+-- Clone ke folder dengan nama tertentu
+git clone <url-repo> nama-folder
+
+
+[2] STATUS & LOG
+
+-- Lihat status working directory
+git status
+
+-- Lihat riwayat commit (singkat)
+git log --oneline
+
+-- Lihat riwayat commit dengan graph
+git log --oneline --graph --all
+
+-- Lihat perbedaan (diff) file yang berubah
+git diff
+git diff --staged   # perubahan yang sudah di-add
+
+
+[3] MENAMBAH & MENYIMPAN PERUBAHAN (ADD & COMMIT)
+
+-- Tambah satu file ke staging area
+git add nama_file
+
+-- Tambah semua perubahan di repo
+git add .
+
+-- Simpan perubahan (commit) dengan pesan
+git commit -m "pesan commit"
+
+-- Edit commit terakhir (misal koreksi pesan / tambah file)
+git commit --amend
+
+
+[4] BEKERJA DENGAN BRANCH
+
+-- Lihat daftar branch lokal
+git branch
+
+-- Membuat branch baru
+git branch nama-branch
+
+-- Pindah ke branch lain
+git checkout nama-branch
+# atau Git versi baru:
+git switch nama-branch
+
+-- Membuat dan langsung pindah ke branch baru
+git checkout -b nama-branch
+# atau
+git switch -c nama-branch
+
+-- Menghapus branch lokal (setelah digabung)
+git branch -d nama-branch
+
+-- Paksa hapus branch (jika belum di-merge)
+git branch -D nama-branch
+
+
+[5] MERGE & REBASE
+
+-- Merge branch lain ke branch saat ini
+# (pastikan sudah checkout ke target, misal main)
+git merge nama-branch
+
+-- Rebase branch saat ini di atas branch lain
+git rebase main
+
+-- Batalkan rebase jika terjadi masalah
+git rebase --abort
+
+-- Lanjutkan rebase setelah konflik diselesaikan
+git rebase --continue
+
+
+[6] REMOTE, PULL, DAN PUSH
+
+-- Cek daftar remote
+git remote -v
+
+-- Tambah remote baru
+git remote add origin <url-repo>
+
+-- Ganti URL remote
+git remote set-url origin <url-baru>
+
+-- Mengambil perubahan terbaru dari remote (tanpa merge)
+git fetch origin
+
+-- Fetch + merge (ambil dan gabungkan)
+git pull origin main
+
+-- Atur strategi pull pakai merge (rekomendasi pemula)
+git config pull.rebase false
+
+-- Atur strategi pull pakai rebase (riwayat lebih rapi)
+git config pull.rebase true
+
+-- Kirim commit ke remote
+git push origin main
+
+-- Pertama kali push branch baru + set upstream
+git push -u origin nama-branch
+
+
+[7] GIT STASH (SIMPAN PERUBAHAN SEMENTARA)
+
+-- Simpan perubahan lokal sementara, kembalikan ke kondisi bersih
+git stash
+
+-- Simpan dengan pesan
+git stash push -m "pesan singkat"
+
+-- Lihat daftar stash
+git stash list
+
+-- Terapkan stash terbaru (tanpa menghapus dari daftar)
+git stash apply
+
+-- Terapkan stash tertentu
+git stash apply stash@{1}
+
+-- Terapkan stash + hapus dari daftar (pop)
+git stash pop
+git stash pop stash@{1}
+
+-- Hapus satu stash
+git stash drop stash@{1}
+
+-- Hapus semua stash
+git stash clear
+
+
+[8] UNDO / MEMPERBAIKI KESALAHAN
+
+-- Kembalikan file ke kondisi commit terakhir (batalkan perubahan di working dir)
+git checkout -- nama_file
+# atau di Git baru:
+git restore nama_file
+
+-- Unstage file (batalkan git add)
+git reset nama_file
+# atau:
+git restore --staged nama_file
+
+-- Soft reset (HEAD mundur, perubahan tetap di staging/working dir)
+git reset --soft <hash-commit>
+
+-- Mixed reset (default: mundur + perubahan masuk working dir)
+git reset <hash-commit>
+
+-- Hard reset (mundur dan buang perubahan lokal)
+git reset --hard <hash-commit>
+
+-- Buat commit baru yang membalikkan efek commit tertentu
+git revert <hash-commit>
+
+
+[9] BEKERJA DENGAN TAG
+
+-- Membuat tag anotasi (disarankan untuk rilis)
+git tag -a v1.0 -m "Rilis versi 1.0"
+
+-- Membuat tag ringan
+git tag v1.0
+
+-- Lihat semua tag
+git tag
+
+-- Push satu tag ke remote
+git push origin v1.0
+
+-- Push semua tag ke remote
+git push origin --tags
+
+-- Hapus tag lokal
+git tag -d v1.0
+
+-- Hapus tag di remote
+git push origin :refs/tags/v1.0
+
+
+[10] LAIN-LAIN YANG SERING DIPAKAI
+
+-- Menghapus file yang terlacak oleh Git dan dari working directory
+git rm nama_file
+
+-- Ganti nama / pindah file (sekalian tercatat Git)
+git mv lama.txt baru.txt
+
+-- Mengabaikan file (buat/edit .gitignore)
+# Contoh isi .gitignore:
+#   node_modules/
+#   *.log
+#   .env
+
+
+==== AKHIR DOKUMENTASI SINGKAT GIT ====
+

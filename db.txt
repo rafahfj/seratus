@@ -1,0 +1,241 @@
+==== DOKUMENTASI SINGKAT SQL (DDL, DML, DCL, TCL, SELECT) ====
+
+[1] DDL (DATA DEFINITION LANGUAGE)
+Digunakan untuk membuat/mengubah struktur database dan tabel.
+
+-- Membuat database
+CREATE DATABASE nama_db;
+
+-- Menghapus database
+DROP DATABASE nama_db;
+
+-- Membuat tabel
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Menambah kolom
+ALTER TABLE users ADD COLUMN alamat VARCHAR(255);
+
+-- Mengubah tipe kolom
+ALTER TABLE users MODIFY COLUMN nama VARCHAR(150);
+
+-- Menghapus kolom
+ALTER TABLE users DROP COLUMN alamat;
+
+-- Mengganti nama tabel
+ALTER TABLE users RENAME TO customers;
+
+-- Menghapus semua data tapi struktur tetap
+TRUNCATE TABLE users;
+
+
+[2] DML (DATA MANIPULATION LANGUAGE)
+Digunakan untuk manipulasi data di dalam tabel.
+
+-- Insert 1 baris
+INSERT INTO users (nama, email) VALUES ('Andi', 'andi@example.com');
+
+-- Insert banyak baris
+INSERT INTO users (nama, email)
+VALUES
+    ('Budi', 'budi@example.com'),
+    ('Cici', 'cici@example.com');
+
+-- Select semua kolom
+SELECT * FROM users;
+
+-- Select kolom tertentu dengan filter
+SELECT id, nama
+FROM users
+WHERE email LIKE '%@gmail.com';
+
+-- Update data
+UPDATE users
+SET nama = 'Andi Baru'
+WHERE id = 1;
+
+-- Delete data tertentu
+DELETE FROM users
+WHERE id = 2;
+
+-- Delete semua baris
+DELETE FROM users;
+
+
+[3] DCL & TCL (HAK AKSES DAN TRANSAKSI)
+
+-- Memberi hak akses
+GRANT SELECT, INSERT ON nama_db.* TO 'userdb'@'localhost';
+
+-- Mencabut hak akses
+REVOKE INSERT ON nama_db.* FROM 'userdb'@'localhost';
+
+-- Memulai transaksi
+START TRANSACTION;
+
+-- Menyimpan perubahan
+COMMIT;
+
+-- Membatalkan perubahan
+ROLLBACK;
+
+
+[4] SELECT LANJUT
+
+4.1 Filter & urutkan
+
+-- Filter dengan beberapa kondisi
+SELECT *
+FROM users
+WHERE nama LIKE 'A%'
+  AND email IS NOT NULL;
+
+-- Urutkan hasil
+SELECT *
+FROM users
+ORDER BY created_at DESC, nama ASC;
+
+-- Batas jumlah baris (pagination)
+SELECT *
+FROM users
+ORDER BY id
+LIMIT 10 OFFSET 20;
+
+
+4.2 Fungsi agregasi & GROUP BY
+
+-- Hitung jumlah baris
+SELECT COUNT(*) AS total_user
+FROM users;
+
+-- Rata-rata, min, max, sum
+SELECT
+    AVG(total_belanja) AS rata2,
+    MIN(total_belanja) AS min_belanja,
+    MAX(total_belanja) AS max_belanja,
+    SUM(total_belanja) AS total_semua
+FROM transaksi;
+
+-- Group by
+SELECT status, COUNT(*) AS jumlah
+FROM orders
+GROUP BY status;
+
+-- Group by + HAVING
+SELECT status, COUNT(*) AS jumlah
+FROM orders
+GROUP BY status
+HAVING COUNT(*) > 5;
+
+
+4.3 JOIN antar tabel
+
+-- INNER JOIN
+SELECT u.nama, o.total
+FROM users u
+INNER JOIN orders o ON u.id = o.user_id;
+
+-- LEFT JOIN
+SELECT u.nama, o.total
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id;
+
+-- RIGHT JOIN (jika DBMS mendukung)
+SELECT u.nama, o.total
+FROM users u
+RIGHT JOIN orders o ON u.id = o.user_id;
+
+-- FULL OUTER JOIN (misal PostgreSQL, SQL Server)
+SELECT u.nama, o.total
+FROM users u
+FULL OUTER JOIN orders o ON u.id = o.user_id;
+
+
+4.4 Subquery
+
+-- Subquery di WHERE
+SELECT *
+FROM users
+WHERE id IN (
+    SELECT user_id
+    FROM orders
+    WHERE total > 1000000
+);
+
+-- Subquery di FROM (subquery sebagai tabel)
+SELECT status, COUNT(*)
+FROM (
+    SELECT *
+    FROM orders
+    WHERE total > 1000000
+) t
+GROUP BY status;
+
+
+[5] RELASI DAN CONSTRAINT
+
+-- PRIMARY KEY saat membuat tabel
+CREATE TABLE products (
+    id INT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL
+);
+
+-- FOREIGN KEY
+CREATE TABLE orders (
+    id INT PRIMARY KEY,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- UNIQUE constraint
+ALTER TABLE users
+ADD CONSTRAINT unique_email UNIQUE (email);
+
+-- NOT NULL pada kolom
+ALTER TABLE users
+MODIFY COLUMN nama VARCHAR(100) NOT NULL;
+
+
+[6] FUNGSI BAWAAN UMUM
+
+-- Fungsi string
+SELECT
+    UPPER(nama) AS nama_upper,
+    LOWER(email) AS email_lower,
+    CONCAT(nama, ' - ', email) AS nama_email
+FROM users;
+
+-- Fungsi tanggal/waktu (contoh MySQL)
+SELECT
+    NOW() AS sekarang,
+    DATE(created_at) AS tgl,
+    YEAR(created_at) AS tahun,
+    MONTH(created_at) AS bulan
+FROM users;
+
+-- Fungsi kondisional (CASE)
+SELECT
+    nama,
+    CASE
+        WHEN total_belanja >= 1000000 THEN 'VIP'
+        ELSE 'REGULER'
+    END AS kategori
+FROM users;
+
+
+[7] INDEX DAN PERFORMA
+
+-- Membuat index
+CREATE INDEX idx_users_email
+ON users(email);
+
+-- Menghapus index (contoh MySQL)
+DROP INDEX idx_users_email
+ON users;
+
+==== AKHIR DOKUMENTASI SINGKAT ====
+
