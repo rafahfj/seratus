@@ -1,0 +1,284 @@
+==== POLA PROMPT AI (UNTUK CHATBOT / TEKS) ====
+
+[1] KOMPONEN UTAMA PROMPT
+
+Umumnya prompt yang bagus memuat 4 bagian:
+
+1) PERAN (role)
+   - Menjelaskan AI harus “berperan sebagai siapa”.
+   - Contoh:
+     - "Kamu adalah dosen machine learning."
+     - "Kamu adalah asisten data analyst senior."
+
+2) TUJUAN (task)
+   - Menjelaskan AI harus mengerjakan apa.
+   - Contoh:
+     - "Jelaskan konsep regresi linear."
+     - "Review kode ini dan beri saran perbaikan."
+
+3) KONTEKS (context)
+   - Latar belakang, level user, batasan domain.
+   - Contoh:
+     - "Untuk mahasiswa semester 1 yang baru belajar Python."
+     - "Untuk laporan singkat kepada manajer non-teknis."
+
+4) FORMAT OUTPUT (format)
+   - Bentuk jawaban yang diinginkan.
+   - Contoh:
+     - "Beri jawaban dalam 5 bullet point."
+     - "Gunakan tabel markdown dengan 3 kolom: konsep, penjelasan, contoh."
+
+
+[2] POLA PROMPT UMUM
+
+2.1 Pola: ROLE + TASK + CONTEXT + FORMAT
+
+Contoh 1:
+"Kamu adalah dosen machine learning di kampus.
+Jelaskan perbedaan supervised dan unsupervised learning
+untuk mahasiswa semester 3 yang sudah tahu Python dasar.
+Tulis dalam 4 paragraf singkat, lalu beri 1 contoh kasus nyata di akhir."
+
+Contoh 2:
+"Kamu adalah asisten data analyst.
+Bantu saya menjelaskan hasil analisis korelasi sederhana
+kepada orang non-teknis.
+Buatkan penjelasan maksimal 10 kalimat dengan bahasa sehari-hari."
+
+
+2.2 Pola: STEP-BY-STEP (pemecahan masalah)
+
+Contoh 1:
+"Kamu adalah asisten pemrograman.
+Bantu saya memecahkan error pada kode Python berikut (paste kode).
+Jelaskan langkah demi langkah:
+1) Identifikasi penyebab error,
+2) Tunjukkan baris yang bermasalah,
+3) Beri versi kode yang sudah diperbaiki."
+
+Contoh 2:
+"Jelaskan cara kerja algoritma K-Nearest Neighbors (KNN)
+secara bertahap:
+1) Intuisi dasar,
+2) Langkah algoritma,
+3) Kelebihan dan kekurangan,
+4) Contoh kasus sederhana."
+
+
+2.3 Pola: REFINE / IMPROVE (perbaiki sesuatu yang sudah ada)
+
+Contoh 1 (perbaiki teks):
+"Perbaiki teks berikut agar bahasa lebih jelas dan rapi,
+tanpa mengubah makna utamanya. (paste teks)."
+
+Contoh 2 (perbaiki prompt):
+"Saya punya prompt berikut untuk menjelaskan regresi linear:
+(paste prompt lama).
+Tolong perbaiki prompt ini agar lebih spesifik dan menghasilkan
+jawaban yang lebih teknis, namun tetap singkat."
+
+
+2.4 Pola: Q&A TERARAH (bertanya dengan batasan jelas)
+
+Contoh 1:
+"Saya sedang belajar database relasional.
+Jelaskan perbedaan utama antara PRIMARY KEY dan FOREIGN KEY
+dalam maksimal 6 kalimat,
+lalu beri 1 contoh skema tabel sederhana."
+
+Contoh 2:
+"Saya ingin memahami overfitting di machine learning.
+Jelaskan:
+- definisinya,
+- penyebab umum,
+- 2 cara mengatasinya.
+Jawab dengan poin-poin saja."
+
+
+[3] POLA PROMPT UNTUK BELAJAR / MENGAJAR
+
+3.1 Pola: MINTA PENJELASAN DISESUAIKAN LEVEL
+
+Contoh:
+"Kamu adalah tutor statistik.
+Jelaskan konsep p-value untuk:
+1) Anak SMA kelas 12,
+2) Mahasiswa S1 statistik.
+Berikan penjelasan terpisah untuk masing-masing level."
+
+3.2 Pola: LATIHAN SOAL + PEMBAHASAN
+
+Contoh:
+"Buatkan 3 soal latihan tentang SELECT dan JOIN di SQL
+untuk pemula.
+Setiap soal harus disertai:
+- deskripsi tabel singkat,
+- pertanyaan,
+- jawaban (query SQL),
+- pembahasan singkat."
+
+3.3 Pola: BANDINKAN DUA KONSEP
+
+Contoh:
+"Bandingkan regresi linear dan regresi logistik
+dalam bentuk tabel dengan kolom:
+aspek, regresi linear, regresi logistik.
+Beri minimal 5 aspek perbandingan."
+
+
+[4] POLA PROMPT UNTUK CODING
+
+4.1 Minta contoh kode + penjelasan
+
+Contoh:
+"Buatkan contoh kode Python sederhana
+untuk regresi linear menggunakan scikit-learn
+dengan dataset dummy (buatan sendiri).
+Jelaskan setiap bagian kode secara singkat setelah blok kodenya."
+
+4.2 Minta review/perbaikan kode
+
+Contoh:
+"Berikut kode SQL saya: (paste query).
+Tolong:
+1) Cek apakah query ini benar,
+2) Kalau bisa dioptimasi, berikan versi yang lebih baik,
+3) Jelaskan alasannya."
+
+4.3 Minta template / boilerplate
+
+Contoh:
+"Buatkan template proyek Python sederhana
+dengan struktur folder:
+- src/
+- tests/
+- data/
+Sertakan contoh isi file utama di src/ dan contoh 1 unit test."
+
+
+[5] POLA ITERASI PROMPT (PERBAIKI BERTAHAP)
+
+Langkah umum:
+1) Beri prompt awal → lihat hasil.
+2) Tambah/batasi konteks → ulangi.
+3) Atur format (tabel, bullet, langkah) → ulangi.
+
+Contoh alur:
+- Prompt 1:
+  "Jelaskan CNN."
+- Prompt 2 (perbaikan):
+  "Jelaskan CNN untuk pengenalan gambar
+  dalam maksimal 8 kalimat dengan bahasa yang mudah."
+- Prompt 3 (perbaikan lagi):
+  "Ubah penjelasan CNN tadi menjadi versi poin-poin,
+  dan tambahkan 1 analogi sederhana untuk orang awam."
+
+
+[6] POLA PROMPT UNTUK LATIH DIRI SENDIRI (BELAJAR MANDIRI)
+
+6.1 Minta kuis / soal
+
+Contoh:
+"Saya sedang belajar JOIN di SQL (INNER, LEFT, RIGHT).
+Buatkan 5 soal pilihan ganda tentang konsep tersebut,
+tanpa jawabannya dulu.
+Setelah saya jawab, nanti kamu koreksi."
+
+6.2 Ulangi konsep dengan cara berbeda
+
+Contoh:
+"Saya sudah tahu definisi overfitting secara teknis.
+Jelaskan lagi overfitting hanya dengan analogi dunia nyata,
+tanpa rumus, dalam maksimal 2 paragraf."
+
+
+==== CATATAN PENTING ====
+- Hindari prompt terlalu pendek seperti "Jelaskan AI" jika ingin hasil yang dalam dan terarah.
+- Semakin jelas peran, tujuan, konteks, dan format yang kamu sebut,
+  biasanya kualitas jawaban AI akan semakin baik.
+- Biasakan mengiterasi prompt:
+  - Lihat hasil → perbaiki prompt → ulangi,
+  sampai jawaban sesuai kebutuhanmu.
+
+==== AKHIR POLA PROMPT AI ====
+==== TEMPLATE PROMPT: START / CREATE ====
+
+[1] START LEARNING (MULAI BELAJAR TOPIK BARU)
+
+"Kamu adalah tutor [bidang] untuk pemula.
+Bantu saya mulai belajar [topik spesifik].
+Jelaskan:
+1) Konsep dasar,
+2) Istilah-istilah penting,
+3) Contoh sederhana di dunia nyata.
+Gunakan bahasa santai dan maksimal 10 poin."
+
+Contoh:
+"Kamu adalah tutor machine learning untuk pemula.
+Bantu saya mulai belajar regresi linear.
+Jelaskan:
+1) Konsep dasar,
+2) Istilah-istilah penting,
+3) Contoh sederhana di dunia nyata.
+Gunakan bahasa santai dan maksimal 10 poin."
+
+
+[2] START ROADMAP (MINTA RUTE BELAJAR)
+
+"Kamu adalah mentor belajar untuk [bidang].
+Buatkan roadmap belajar [topik] selama [rentang waktu, misal 1 bulan],
+dengan format:
+- Minggu-ke berapa,
+- Materi utama,
+- Latihan/kegiatan yang harus dilakukan.
+Sesuaikan untuk level: [pemula / menengah]."
+
+
+[3] CREATE SUMMARY (RINGKASAN MATERI)
+
+"Kamu adalah asisten kuliah.
+Buatkan ringkasan tentang [topik] maksimal [X] kata.
+Bagi menjadi:
+- Definisi singkat,
+- Poin-poin utama,
+- 1 contoh singkat."
+
+
+[4] CREATE EXERCISES (BUAT SOAL / LATIHAN)
+
+"Kamu adalah dosen [bidang].
+Buatkan [jumlah] soal latihan tentang [topik],
+dengan format:
+- Pertanyaan,
+- Jawaban singkat,
+- Penjelasan kenapa jawabannya benar.
+Sesuaikan untuk level [SMA / S1 pemula / dsb.]."
+
+
+[5] CREATE CHEAT SHEET (RANGKUMAN CEPAT)
+
+"Buatkan cheat sheet singkat tentang [topik],
+berisi:
+- Daftar istilah penting + definisi singkat,
+- Rumus/konsep kunci (kalau ada),
+- 3 tips menghindari kesalahan umum.
+Gunakan format bullet point saja."
+
+
+[6] CREATE TEMPLATE (KERANGKA / STRUKTUR)
+
+"Kamu adalah [peran, misal: software engineer senior].
+Buatkan template/kerangka untuk [jenis dokumen/kode],
+misalnya:
+- Struktur folder,
+- Bagian-bagian utama,
+- Contoh isi singkat tiap bagian."
+
+
+==== CARA PAKAI ====
+- Ganti [bidang], [topik], [rentang waktu], [level], dll sesuai kebutuhanmu.
+- Bisa kamu simpan sebagai file: prompt_start_create.txt
+- Saat perlu, copy salah satu pola, isi bagian yang di-[...], lalu kirim ke AI.
+
+==== AKHIR TEMPLATE START / CREATE ====
+
